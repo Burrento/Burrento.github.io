@@ -11,6 +11,7 @@
   <meta property="og:title" content="Brent Paulo Bolaños">
   <meta property="og:description" content="IT student and web developer from Calapan City.">
   <meta property="og:type" content="profile">
+  <meta property="og:image" content="https://burrento.github.io/profile.jpg">
 
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource-variable/bricolage-grotesque@5.3.0/standard.css">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.7.2/css/all.min.css">
@@ -81,17 +82,17 @@
 
     .avatar {
       position: relative;
-      width: 5rem;
-      height: 5rem;
+      width: 6rem;
+      height: 6rem;
       border-radius: 50%;
       overflow: hidden;
       display: grid;
       place-items: center;
       background: var(--signal);
       color: var(--strait);
-      font-size: 1.5rem;
+      font-size: 1.75rem;
       font-weight: 760;
-      box-shadow: 0 0 0 3px rgba(217, 238, 232, .35);
+      box-shadow: 0 0 0 3px var(--signal);
     }
     .avatar img {
       position: absolute;
@@ -122,22 +123,7 @@
     main, footer { max-width: 30rem; margin: 0 auto; padding: 0 1.5rem; }
     main { padding-top: 1.5rem; }
 
-    .save {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: .6rem;
-      min-height: 3.5rem;
-      border-radius: .875rem;
-      background: var(--signal);
-      color: var(--ink);
-      font-size: 1.125rem;
-      font-weight: 650;
-      text-decoration: none;
-    }
-    .save:active { transform: translateY(1px); }
-
-    .quick { display: flex; gap: .75rem; margin-top: .75rem; }
+    .quick { display: flex; gap: .75rem; }
     .quick a {
       flex: 1;
       display: flex;
@@ -236,11 +222,6 @@
   </header>
 
   <main>
-    <a class="save" href="contact.vcf">
-      <i class="fa-solid fa-user-plus" aria-hidden="true"></i>
-      Save contact
-    </a>
-
     <div class="quick" id="quick"></div>
 
     <h2>Find me online</h2>
