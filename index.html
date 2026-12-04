@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Brent Paulo Bolaños</title>
+  <meta name="description" content="IT student and web developer from Calapan City. Save my contact or find me online.">
+  <meta name="theme-color" content="#0F3D4C">
+
+  <!-- Link preview when the page is shared on Messenger, Viber, etc. -->
+  <meta property="og:title" content="Brent Paulo Bolaños">
+  <meta property="og:description" content="IT student and web developer from Calapan City.">
+  <meta property="og:type" content="profile">
+
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource-variable/bricolage-grotesque@5.3.0/standard.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.7.2/css/all.min.css">
+
+  <style>
+    :root {
+      --strait: #0F3D4C;   /* deep sea blue, hero */
+      --foam:   #D9EEE8;   /* light text and icon wells */
+      --signal: #F4C542;   /* port-marking yellow, main action */
+      --paper:  #F6F8F7;   /* page background */
+      --ink:    #13232B;   /* body text */
+      --muted:  #4A5F66;   /* secondary text */
+      --line:   #D3DDDA;   /* dividers */
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      background: var(--paper);
+      color: var(--ink);
+      font-family: "Bricolage Grotesque Variable", system-ui, sans-serif;
+      font-size: 1.0625rem;
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a:focus-visible, button:focus-visible {
+      outline: 3px solid var(--ink);
+      outline-offset: 3px;
+      border-radius: .5rem;
+    }
+
+    /* ---------- Hero ---------- */
+    .hero {
+      position: relative;
+      overflow: hidden;
+      background: var(--strait);
+      color: var(--foam);
+      padding: calc(2.75rem + env(safe-area-inset-top)) 1.5rem 2.25rem;
+    }
+    .hero-inner { position: relative; max-width: 30rem; margin: 0 auto; }
+
+    /* Tap ripple: plays once when the page opens */
+    .rings {
+      position: absolute;
+      top: 0;
+      right: 0;
+      width: min(19rem, 75vw);
+      height: min(19rem, 75vw);
+      pointer-events: none;
+    }
+    .rings circle {
+      fill: none;
+      stroke: var(--foam);
+      stroke-width: 1.25;
+      transform-box: view-box;
+      transform-origin: 100% 0;
+      animation: ripple 1.2s cubic-bezier(.2, .7, .2, 1) both;
+    }
+    .rings circle:nth-child(2) { animation-delay: .14s; }
+    .rings circle:nth-child(3) { animation-delay: .28s; }
+    .rings circle:nth-child(4) { animation-delay: .42s; }
+    @keyframes ripple {
+      from { opacity: 0; transform: scale(.35); }
+      to   { opacity: 1; transform: scale(1); }
+    }
+
+    .avatar {
+      position: relative;
+      width: 5rem;
+      height: 5rem;
+      border-radius: 50%;
+      overflow: hidden;
+      display: grid;
+      place-items: center;
+      background: var(--signal);
+      color: var(--strait);
+      font-size: 1.5rem;
+      font-weight: 760;
+      box-shadow: 0 0 0 3px rgba(217, 238, 232, .35);
+    }
+    .avatar img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    h1 {
+      margin: 1.25rem 0 .75rem;
+      color: #fff;
+      font-size: clamp(2.75rem, 12.5vw, 3.75rem);
+      font-weight: 760;
+      font-stretch: 78%;
+      line-height: .92;
+      letter-spacing: -.015em;
+    }
+    .role { margin: 0; font-size: 1.125rem; }
+    .place {
+      margin: .3rem 0 0;
+      font-size: .95rem;
+      color: rgba(217, 238, 232, .78);
+    }
+    .place i { margin-right: .35rem; }
+
+    /* ---------- Actions ---------- */
+    main, footer { max-width: 30rem; margin: 0 auto; padding: 0 1.5rem; }
+    main { padding-top: 1.5rem; }
+
+    .save {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: .6rem;
+      min-height: 3.5rem;
+      border-radius: .875rem;
+      background: var(--signal);
+      color: var(--ink);
+      font-size: 1.125rem;
+      font-weight: 650;
+      text-decoration: none;
+    }
+    .save:active { transform: translateY(1px); }
+
+    .quick { display: flex; gap: .75rem; margin-top: .75rem; }
+    .quick a {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: .5rem;
+      min-height: 3rem;
+      border: 1.5px solid var(--strait);
+      border-radius: .875rem;
+      color: var(--strait);
+      font-weight: 600;
+      text-decoration: none;
+    }
+    .quick a:hover { background: rgba(15, 61, 76, .06); }
+
+    /* ---------- Links ---------- */
+    h2 {
+      margin: 2.25rem 0 .5rem;
+      font-size: 1.25rem;
+      font-weight: 700;
+      font-stretch: 90%;
+    }
+    .links { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); }
+    .links li { border-bottom: 1px solid var(--line); }
+    .links a {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      padding: .85rem .25rem;
+      color: inherit;
+      text-decoration: none;
+    }
+    .links .icon {
+      flex: none;
+      display: grid;
+      place-items: center;
+      width: 2.5rem;
+      height: 2.5rem;
+      border-radius: 50%;
+      background: var(--foam);
+      color: var(--strait);
+      font-size: 1.1rem;
+    }
+    .links strong { display: block; font-weight: 600; line-height: 1.3; }
+    .links .handle {
+      display: block;
+      font-size: .9rem;
+      color: var(--muted);
+      overflow-wrap: anywhere;
+    }
+    .links a:hover strong { text-decoration: underline; text-underline-offset: 3px; }
+
+    /* ---------- Footer ---------- */
+    footer { padding-top: 1.75rem; padding-bottom: calc(3rem + env(safe-area-inset-bottom)); }
+    .share {
+      display: inline-flex;
+      align-items: center;
+      gap: .5rem;
+      padding: .5rem 0;
+      border: 0;
+      background: none;
+      color: var(--strait);
+      font: inherit;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .share span { text-decoration: underline; text-underline-offset: 3px; }
+
+    @media (prefers-reduced-motion: reduce) {
+      .rings circle { animation: none; }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="hero">
+    <svg class="rings" viewBox="0 0 200 200" aria-hidden="true">
+      <circle cx="200" cy="0" r="46"  stroke-opacity=".38" />
+      <circle cx="200" cy="0" r="88"  stroke-opacity=".26" />
+      <circle cx="200" cy="0" r="132" stroke-opacity=".16" />
+      <circle cx="200" cy="0" r="178" stroke-opacity=".09" />
+    </svg>
+
+    <div class="hero-inner">
+      <!-- EDIT: put your photo in the repo as profile.jpg. Initials show if it's missing. -->
+      <div class="avatar">
+        <span aria-hidden="true">BB</span>
+        <img src="profile.jpg" alt="Photo of Brent Paulo Bolaños" onerror="this.remove()">
+      </div>
+
+      <!-- EDIT: name, role, location -->
+      <h1>Brent Paulo<br>Bolaños</h1>
+      <p class="role">IT student and web developer</p>
+      <p class="place"><i class="fa-solid fa-location-dot" aria-hidden="true"></i>Calapan City, Oriental Mindoro</p>
+    </div>
+  </header>
+
+  <main>
+    <a class="save" href="contact.vcf">
+      <i class="fa-solid fa-user-plus" aria-hidden="true"></i>
+      Save contact
+    </a>
+
+    <div class="quick" id="quick"></div>
+
+    <h2>Find me online</h2>
+    <ul class="links" id="links"></ul>
+  </main>
+
+  <footer>
+    <button class="share" id="share" type="button">
+      <i class="fa-solid fa-share-nodes" aria-hidden="true"></i>
+      <span>Share this page</span>
+    </button>
+  </footer>
+
+  <script>
+    /* =====================================================
+       EDIT HERE
+       - Leave a value as "" to hide that button or link.
+       - Keep phone and email the same as in contact.vcf.
+       ===================================================== */
+    const CONTACT = {
+      phone: "+639956453187",
+      email: "bolanos.brentpaulo07@gmail.com"
+    };
+
+    const LINKS = [
+      { label: "Facebook",  handle: "Brent Paulo Bolaños", url: "https://www.facebook.com/share/1JbRvw8BCo/",                      icon: "fa-brands fa-facebook-f" },
+      { label: "Instagram", handle: "@brent_exe",          url: "https://www.instagram.com/brent_exe",                             icon: "fa-brands fa-instagram" },
+      { label: "TikTok",    handle: "@hindi.si_b",         url: "https://www.tiktok.com/@hindi.si_b",                              icon: "fa-brands fa-tiktok" },
+      { label: "LinkedIn",  handle: "Brent Paulo Bolaños", url: "https://www.linkedin.com/in/brentpaulo-bolanos-318902435",         icon: "fa-brands fa-linkedin-in" },
+      { label: "GitHub",    handle: "Burrento",            url: "https://github.com/Burrento",                                     icon: "fa-brands fa-github" },
+      { label: "Portfolio", handle: "",                    url: "",                                                                icon: "fa-solid fa-globe" }
+    ];
+    /* ===================================================== */
+
+    // Call / Email buttons
+    const quick = document.getElementById("quick");
+    if (CONTACT.phone) {
+      quick.insertAdjacentHTML("beforeend",
+        `<a href="tel:${CONTACT.phone}"><i class="fa-solid fa-phone" aria-hidden="true"></i>Call</a>`);
+    }
+    if (CONTACT.email) {
+      quick.insertAdjacentHTML("beforeend",
+        `<a href="mailto:${CONTACT.email}"><i class="fa-solid fa-envelope" aria-hidden="true"></i>Email</a>`);
+    }
+    if (!quick.children.length) quick.remove();
+
+    // Social links
+    const list = document.getElementById("links");
+    LINKS.filter(l => l.url).forEach(l => {
+      const li = document.createElement("li");
+      li.innerHTML = `
+        <a href="${l.url}" target="_blank" rel="noopener">
+          <span class="icon"><i class="${l.icon}" aria-hidden="true"></i></span>
+          <span><strong>${l.label}</strong><span class="handle">${l.handle}</span></span>
+        </a>`;
+      list.appendChild(li);
+    });
+
+    // Share button: native share sheet on phones, copy link elsewhere
+    const share = document.getElementById("share");
+    const shareLabel = share.querySelector("span");
+    share.addEventListener("click", async () => {
+      const data = { title: document.title, url: location.href };
+      if (navigator.share) {
+        try { await navigator.share(data); } catch (e) { /* closed the share sheet */ }
+        return;
+      }
+      try {
+        await navigator.clipboard.writeText(location.href);
+        shareLabel.textContent = "Link copied";
+      } catch (e) {
+        shareLabel.textContent = location.href;
+      }
+      setTimeout(() => (shareLabel.textContent = "Share this page"), 2500);
+    });
+  </script>
+</body>
+</html>
